@@ -46,7 +46,7 @@ export default function Navbar({ onOpenInquiry }) {
           {/* Brand Logo */}
           <a href="#" className="flex items-center gap-3 group rounded-xl py-1">
             <img
-              src="/images/logo.jpg"
+              src="/images/logo.png"
               alt="Avni Global Trades Logo"
               className="h-11 sm:h-13 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
             />
@@ -109,7 +109,7 @@ export default function Navbar({ onOpenInquiry }) {
           <div>
             <div className="h-16 px-5 flex items-center justify-between border-b border-hairline">
               <img
-                src="/images/logo.jpg"
+                src="/images/logo.png"
                 alt="Avni Global Trades Logo"
                 className="h-10 w-auto object-contain mix-blend-multiply"
               />

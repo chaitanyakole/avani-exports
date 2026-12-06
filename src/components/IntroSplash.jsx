@@ -73,7 +73,7 @@ export default function IntroSplash({ onComplete }) {
         {/* Seamless Blended Logo */}
         <div className={reducedMotion ? '' : 'animate-fade-up'}>
           <img
-            src="/images/logo.jpg"
+            src="/images/logo.png"
             alt="Avni Global Trades"
             className="h-28 sm:h-36 w-auto object-contain mix-blend-multiply"
           />
