@@ -70,7 +70,7 @@ export default function InquiriesDrawer({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `avani-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `avni-global-trades-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -146,7 +146,7 @@ export default function InquiriesDrawer({
             </div>
           ) : (
             inquiries.map((inq) => {
-              const replyText = `Hello ${inq.name}, regarding your Avani Exports inquiry (${inq.id}) for ${inq.product} (${inq.quantity}, ${inq.incoterm}) to ${inq.destination}.`;
+              const replyText = `Hello ${inq.name}, regarding your Avni Global Trades inquiry (${inq.id}) for ${inq.product} (${inq.quantity}, ${inq.incoterm}) to ${inq.destination}.`;
               return (
                 <article
                   key={inq.id}
@@ -226,7 +226,7 @@ export default function InquiriesDrawer({
 
                     <div className="flex items-center gap-2">
                       <a
-                        href={buildMailtoLink(`Re: Avani Exports Quote (${inq.id})`, replyText)}
+                        href={buildMailtoLink(`Re: Avni Global Trades Quote (${inq.id})`, replyText)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-hairline text-xs text-ink hover:border-botanical"
                       >
                         <Mail className="w-3 h-3" />

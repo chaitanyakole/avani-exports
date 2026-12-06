@@ -33,7 +33,7 @@ export default function Hero({ onOpenInquiry, ready = true }) {
               } inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-gold font-medium`}
             >
               <span className="w-7 h-[1px] bg-gold" aria-hidden="true" />
-              <span>Avani Exports · India</span>
+              <span>Avni Global Trades · India</span>
             </div>
 
             <h1

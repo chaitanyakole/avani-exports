@@ -14,7 +14,7 @@ import InquiriesDrawer from './components/InquiriesDrawer';
 import Footer from './components/Footer';
 import { buildWhatsAppLink } from './config/tradeConfig';
 
-const INQUIRIES_STORAGE_KEY = 'avani_inquiries_v1';
+const INQUIRIES_STORAGE_KEY = 'avni_global_trades_inquiries_v1';
 
 function createInquiryRecord(payload) {
   return {
@@ -133,10 +133,10 @@ export default function App() {
 
       {/* Subtle Floating Trade Desk WhatsApp Pill */}
       <a
-        href={buildWhatsAppLink('Hello Avani Exports, I would like an export quote.')}
+        href={buildWhatsAppLink('Hello Avni Global Trades, I would like an export quote.')}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with Avani Trade Desk on WhatsApp"
+        aria-label="Chat with Avni Global Trades on WhatsApp"
         className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-cedar hover:bg-botanical text-white text-xs sm:text-sm font-medium shadow-lg shadow-cedar/25 border border-white/10 transition-all duration-200 hover:-translate-y-0.5"
       >
         <MessageCircle className="w-4 h-4 text-gold-light" />

@@ -4,7 +4,7 @@ const REDUCED_MOTION =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const BRAND_LETTERS = ['A', 'v', 'a', 'n', 'i'];
+const BRAND_LETTERS = ['A', 'v', 'n', 'i'];
 
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState(REDUCED_MOTION ? 'done' : 'enter');
@@ -50,7 +50,7 @@ export default function IntroSplash({ onComplete }) {
 
   return (
     <div
-      aria-label="Avani Exports brand introduction"
+      aria-label="Avni Global Trades brand introduction"
       className={`fixed inset-0 z-[60] bg-[#13261d] text-[#fcfcfb] flex flex-col items-center justify-center px-6 transition-transform duration-[800ms] ease-[cubic-bezier(0.77,0,0.175,1)] ${
         phase === 'exit' ? '-translate-y-full pointer-events-none' : 'translate-y-0'
       }`}
@@ -64,34 +64,20 @@ export default function IntroSplash({ onComplete }) {
         Skip
       </button>
 
-      {/* Center Choreographed Avani Lockup */}
+      {/* Center Choreographed Avni Lockup */}
       <div className="text-center space-y-5 max-w-md flex flex-col items-center">
-        {/* Self-drawing Botanical Leaf Crest */}
-        <svg
-          viewBox="0 0 36 36"
-          className="w-9 h-9 text-[#c9a86a]"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M18 4C11.5 9.5 8 15.5 8 21.5C8 26.75 12.48 31 18 31C23.52 31 28 26.75 28 21.5C28 15.5 24.5 9.5 18 4Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-            className="animate-intro-leaf"
+        {/* Brand Logo Crest */}
+        <div className="animate-fade-up bg-white rounded-2xl px-5 py-3 shadow-2xl border border-white/20">
+          <img
+            src="/images/logo.jpg"
+            alt="Avni Global Trades"
+            className="h-20 sm:h-24 w-auto object-contain"
           />
-          <path
-            d="M18 11V30M18 18L22.5 14M18 22.5L13.5 18.5"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            className="animate-intro-leaf"
-          />
-        </svg>
+        </div>
 
-        {/* Letter-by-Letter Animated "Avani" Name */}
+        {/* Letter-by-Letter Animated "Avni" Name */}
         <h2
-          aria-label="Avani"
+          aria-label="Avni Global Trades"
           className="font-serif text-6xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-white flex items-baseline justify-center overflow-hidden py-1"
         >
           {BRAND_LETTERS.map((char, idx) => (
@@ -115,7 +101,7 @@ export default function IntroSplash({ onComplete }) {
             style={{ animationDelay: '620ms' }}
             className="animate-intro-word text-[11px] font-mono uppercase tracking-[0.32em] text-[#a8c5b5]"
           >
-            Sanskrit · “The Living Earth”
+            Global Trades · “The Living Earth”
           </p>
           <p
             style={{ animationDelay: '740ms' }}

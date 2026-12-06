@@ -40,7 +40,7 @@ export default function ExportStandards() {
             <div className="relative rounded-[2rem] overflow-hidden bg-sand aspect-[4/5] group border border-hairline shadow-lg shadow-cedar/5">
               <img
                 src="/images/cold-chain.jpg"
-                alt="Avani ISO-certified agricultural packhouse and cold-chain facility"
+                alt="Avni Global Trades ISO-certified agricultural packhouse and cold-chain facility"
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
