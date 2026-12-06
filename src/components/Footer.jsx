@@ -1,13 +1,6 @@
-import { RotateCcw, Inbox } from 'lucide-react';
-
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({
-  onOpenInquiry,
-  onReplayIntro,
-  inquiryCount = 0,
-  onOpenInquiries,
-}) {
+export default function Footer({ onOpenInquiry }) {
   return (
     <footer className="bg-cedar text-white/85 py-14 border-t border-white/10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -33,22 +26,6 @@ export default function Footer({
             className="text-gold-light font-medium hover:underline cursor-pointer"
           >
             Quick Quote
-          </button>
-          <button
-            type="button"
-            onClick={onOpenInquiries}
-            className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white transition-colors cursor-pointer"
-          >
-            <Inbox className="w-3.5 h-3.5 text-gold-light" />
-            <span>Saved Inquiries ({inquiryCount})</span>
-          </button>
-          <button
-            type="button"
-            onClick={onReplayIntro}
-            className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Replay Intro
           </button>
         </div>
       </div>

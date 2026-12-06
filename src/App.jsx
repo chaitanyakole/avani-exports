@@ -37,7 +37,6 @@ export default function App() {
   const [inquiryState, setInquiryState] = useState({ open: false, product: null });
   const [inquiriesOpen, setInquiriesOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
-  const [introRunId, setIntroRunId] = useState(0);
 
   const [inquiries, setInquiries] = useState(() => {
     try {
@@ -84,12 +83,6 @@ export default function App() {
     setIntroDone(true);
   }, []);
 
-  const handleReplayIntro = () => {
-    setIntroDone(false);
-    setIntroRunId((n) => n + 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleOpenInquiry = (product = null) => {
     setInquiryState({ open: true, product });
   };
@@ -100,7 +93,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
-      <IntroSplash key={introRunId} onComplete={handleIntroComplete} />
+      <IntroSplash onComplete={handleIntroComplete} />
 
       <a
         href="#main-content"
@@ -136,12 +129,7 @@ export default function App() {
         />
       </main>
 
-      <Footer
-        onOpenInquiry={handleOpenInquiry}
-        onReplayIntro={handleReplayIntro}
-        inquiryCount={inquiries.length}
-        onOpenInquiries={() => setInquiriesOpen(true)}
-      />
+      <Footer onOpenInquiry={handleOpenInquiry} />
 
       {/* Subtle Floating Trade Desk WhatsApp Pill */}
       <a
