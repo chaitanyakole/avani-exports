@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import IntroSplash from './components/IntroSplash';
 import Navbar from './components/Navbar';
@@ -10,14 +10,75 @@ import ExportStandards from './components/ExportStandards';
 import QuickInquirySection from './components/QuickInquirySection';
 import ProductSpecModal from './components/ProductSpecModal';
 import QuickInquiryModal from './components/QuickInquiryModal';
+import InquiriesDrawer from './components/InquiriesDrawer';
 import Footer from './components/Footer';
+import { buildWhatsAppLink } from './config/tradeConfig';
+
+const INQUIRIES_STORAGE_KEY = 'avani_inquiries_v1';
+
+function createInquiryRecord(payload) {
+  return {
+    id: `AVN-${String(Date.now()).slice(-5)}`,
+    createdAt: new Date().toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    }),
+    status: 'new',
+    ...payload,
+  };
+}
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeSpecProduct, setActiveSpecProduct] = useState(null);
   const [inquiryState, setInquiryState] = useState({ open: false, product: null });
+  const [inquiriesOpen, setInquiriesOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [introRunId, setIntroRunId] = useState(0);
+
+  const [inquiries, setInquiries] = useState(() => {
+    try {
+      const saved = localStorage.getItem(INQUIRIES_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(INQUIRIES_STORAGE_KEY, JSON.stringify(inquiries));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [inquiries]);
+
+  const handleSaveInquiry = useCallback((payload) => {
+    const record = createInquiryRecord(payload);
+    setInquiries((prev) => [record, ...prev]);
+    return record;
+  }, []);
+
+  const handleToggleInquiryStatus = (id) => {
+    setInquiries((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, status: item.status === 'replied' ? 'new' : 'replied' }
+          : item
+      )
+    );
+  };
+
+  const handleDeleteInquiry = (id) => {
+    setInquiries((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleClearInquiries = () => {
+    setInquiries([]);
+  };
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
@@ -69,17 +130,22 @@ export default function App() {
 
         <ExportStandards />
 
-        <QuickInquirySection />
+        <QuickInquirySection
+          onSaveInquiry={handleSaveInquiry}
+          onOpenInquiries={() => setInquiriesOpen(true)}
+        />
       </main>
 
       <Footer
         onOpenInquiry={handleOpenInquiry}
         onReplayIntro={handleReplayIntro}
+        inquiryCount={inquiries.length}
+        onOpenInquiries={() => setInquiriesOpen(true)}
       />
 
       {/* Subtle Floating Trade Desk WhatsApp Pill */}
       <a
-        href="https://wa.me/912248907720?text=Hello%20Avani%20Exports%2C%20I%20would%20like%20an%20export%20quote."
+        href={buildWhatsAppLink('Hello Avani Exports, I would like an export quote.')}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Avani Trade Desk on WhatsApp"
@@ -101,6 +167,17 @@ export default function App() {
         isOpen={inquiryState.open}
         initialProduct={inquiryState.product}
         onClose={handleCloseInquiry}
+        onSaveInquiry={handleSaveInquiry}
+        onOpenInquiries={() => setInquiriesOpen(true)}
+      />
+
+      <InquiriesDrawer
+        isOpen={inquiriesOpen}
+        onClose={() => setInquiriesOpen(false)}
+        inquiries={inquiries}
+        onToggleStatus={handleToggleInquiryStatus}
+        onDeleteInquiry={handleDeleteInquiry}
+        onClearAll={handleClearInquiries}
       />
     </div>
   );

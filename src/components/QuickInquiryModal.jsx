@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, MessageCircle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { X, MessageCircle, CheckCircle2, ArrowRight, Mail, Inbox } from 'lucide-react';
 import { EXPORT_PRODUCTS } from '../data/exportData';
+import { TRADE_CONFIG, buildMailtoLink, buildWhatsAppLink } from '../config/tradeConfig';
 
-const WHATSAPP_NUMBER = '912248907720';
-
-export default function QuickInquiryModal({ isOpen, initialProduct, onClose }) {
+export default function QuickInquiryModal({
+  isOpen,
+  initialProduct,
+  onClose,
+  onSaveInquiry,
+  onOpenInquiries,
+}) {
   const [form, setForm] = useState({
     product: initialProduct?.name || EXPORT_PRODUCTS[0].name,
     quantity: initialProduct ? `${initialProduct.defaultQty} ${initialProduct.moqUnit}` : '5 MT',
@@ -13,7 +18,8 @@ export default function QuickInquiryModal({ isOpen, initialProduct, onClose }) {
     contact: '',
     name: '',
   });
-  const [sent, setSent] = useState(false);
+  const [savedRecord, setSavedRecord] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const closeBtnRef = useRef(null);
 
   useEffect(() => {
@@ -36,15 +42,43 @@ export default function QuickInquiryModal({ isOpen, initialProduct, onClose }) {
 
   if (!isOpen) return null;
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Avani Exports, requesting a ${form.incoterm} quote for ${form.product} (${form.quantity}) to ${
-      form.destination || 'our destination port'
-    }. Contact: ${form.name || ''} (${form.contact || ''})`
-  )}`;
+  const messageText = `Hello ${TRADE_CONFIG.companyName}, requesting a ${form.incoterm} quote for ${form.product} (${form.quantity}) to ${
+    form.destination || 'our destination port'
+  }. Contact: ${form.name || ''} (${form.contact || ''})`;
 
-  const handleSubmit = (e) => {
+  const whatsappUrl = buildWhatsAppLink(messageText);
+  const mailtoUrl = buildMailtoLink(`Export Quote Request: ${form.product}`, messageText);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
+    setSubmitting(true);
+
+    const record = onSaveInquiry({
+      name: form.name,
+      company: '',
+      contact: form.contact,
+      product: form.product,
+      quantity: form.quantity,
+      incoterm: form.incoterm,
+      destination: form.destination,
+      notes: '',
+      source: 'Quick Modal',
+    });
+
+    if (TRADE_CONFIG.formEndpoint) {
+      try {
+        await fetch(TRADE_CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(record),
+        });
+      } catch {
+        // Local persistence already succeeded
+      }
+    }
+
+    setSubmitting(false);
+    setSavedRecord(record);
   };
 
   return (
@@ -79,32 +113,55 @@ export default function QuickInquiryModal({ isOpen, initialProduct, onClose }) {
           </button>
         </div>
 
-        {sent ? (
-          <div className="py-8 text-center space-y-4">
+        {savedRecord ? (
+          <div className="py-7 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center text-botanical">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="font-serif text-2xl text-ink">Quote Request Sent</h3>
+            <div>
+              <span className="font-mono text-xs text-gold font-medium">{savedRecord.id}</span>
+              <h3 className="font-serif text-2xl text-ink mt-0.5">Quote Request Saved</h3>
+            </div>
             <p className="text-sm text-muted leading-relaxed">
-              We received your inquiry for <strong className="text-ink">{form.product}</strong> ({form.quantity}, {form.incoterm}) to{' '}
-              <strong className="text-ink">{form.destination}</strong>. Our trade desk will reply within 4 business hours.
+              Your inquiry for <strong className="text-ink">{form.product}</strong> ({form.quantity}, {form.incoterm}) to{' '}
+              <strong className="text-ink">{form.destination}</strong> is saved. Send it directly via WhatsApp or Email for instant response:
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3 px-5 rounded-full bg-botanical text-white text-sm font-medium inline-flex items-center justify-center gap-2"
+                className="flex-1 py-3 px-4 rounded-full bg-cedar hover:bg-botanical text-white text-sm font-medium inline-flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4" />
-                Open in WhatsApp
+                <MessageCircle className="w-4 h-4 text-gold-light" />
+                Send via WhatsApp
               </a>
+              <a
+                href={mailtoUrl}
+                className="flex-1 py-3 px-4 rounded-full border border-hairline hover:border-botanical text-ink text-sm font-medium inline-flex items-center justify-center gap-2"
+              >
+                <Mail className="w-4 h-4" />
+                Send via Email
+              </a>
+            </div>
+            <div className="pt-2 flex items-center justify-center gap-5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenInquiries();
+                }}
+                className="inline-flex items-center gap-1.5 text-botanical font-medium hover:underline cursor-pointer"
+              >
+                <Inbox className="w-3.5 h-3.5" />
+                View Saved Inquiries
+              </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 py-3 px-5 rounded-full border border-hairline text-ink text-sm font-medium cursor-pointer"
+                className="text-muted hover:text-ink cursor-pointer"
               >
-                Done
+                Close
               </button>
             </div>
           </div>
@@ -211,9 +268,10 @@ export default function QuickInquiryModal({ isOpen, initialProduct, onClose }) {
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
               <button
                 type="submit"
-                className="flex-1 py-3.5 px-5 rounded-full bg-cedar hover:bg-botanical text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                disabled={submitting}
+                className="flex-1 py-3.5 px-5 rounded-full bg-cedar hover:bg-botanical text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
               >
-                <span>Submit Inquiry</span>
+                <span>{submitting ? 'Saving...' : 'Submit Inquiry'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a

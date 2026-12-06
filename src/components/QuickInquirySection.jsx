@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { MessageCircle, Mail, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
+import { MessageCircle, Mail, MapPin, Phone, CheckCircle2, ArrowRight, Inbox } from 'lucide-react';
 import { EXPORT_PRODUCTS } from '../data/exportData';
+import { TRADE_CONFIG, buildMailtoLink, buildWhatsAppLink } from '../config/tradeConfig';
 import Reveal from './Reveal';
 
-const WHATSAPP_NUMBER = '912248907720';
-
-export default function QuickInquirySection() {
+export default function QuickInquirySection({ onSaveInquiry, onOpenInquiries }) {
   const [form, setForm] = useState({
     name: '',
     company: '',
@@ -15,18 +14,49 @@ export default function QuickInquirySection() {
     destination: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [savedRecord, setSavedRecord] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const messageText = `Hello ${TRADE_CONFIG.companyName}, I would like an export quote for ${form.product} (${form.quantity}) to ${
+    form.destination || 'our port'
+  }. Contact: ${form.name || ''} ${form.company ? `(${form.company})` : ''} - ${form.email || ''}${
+    form.message ? `. Notes: ${form.message}` : ''
+  }`;
+
+  const whatsappUrl = buildWhatsAppLink(messageText);
+  const mailtoUrl = buildMailtoLink(`Export Inquiry: ${form.product}`, messageText);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-  };
+    setSubmitting(true);
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Avani Exports, I would like an export quote for ${form.product} (${form.quantity}) to ${
-      form.destination || 'our port'
-    }.`
-  )}`;
+    const record = onSaveInquiry({
+      name: form.name,
+      company: form.company,
+      contact: form.email,
+      product: form.product,
+      quantity: form.quantity,
+      incoterm: 'FOB / CIF',
+      destination: form.destination,
+      notes: form.message,
+      source: 'Contact Form',
+    });
+
+    if (TRADE_CONFIG.formEndpoint) {
+      try {
+        await fetch(TRADE_CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(record),
+        });
+      } catch {
+        // Local persistence already succeeded
+      }
+    }
+
+    setSubmitting(false);
+    setSavedRecord(record);
+  };
 
   return (
     <section id="contact" className="py-18 sm:py-26 bg-paper">
@@ -60,9 +90,18 @@ export default function QuickInquirySection() {
 
               <div className="pt-2 space-y-2.5 text-muted">
                 <p className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-gold shrink-0" />
+                  <a
+                    href={`tel:+${TRADE_CONFIG.whatsappNumber}`}
+                    className="hover:text-ink transition-colors font-mono text-xs sm:text-sm"
+                  >
+                    {TRADE_CONFIG.phoneDisplay}
+                  </a>
+                </p>
+                <p className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-gold shrink-0" />
-                  <a href="mailto:exports@avaniagro.com" className="hover:text-ink transition-colors">
-                    exports@avaniagro.com
+                  <a href={`mailto:${TRADE_CONFIG.email}`} className="hover:text-ink transition-colors">
+                    {TRADE_CONFIG.email}
                   </a>
                 </p>
                 <p className="flex items-start gap-2.5">
@@ -75,17 +114,19 @@ export default function QuickInquirySection() {
 
           {/* Right Elevated Quote Form */}
           <Reveal delay={90} className="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-10 border border-hairline shadow-xl shadow-cedar/5">
-            {submitted ? (
-              <div className="py-10 text-center space-y-4">
+            {savedRecord ? (
+              <div className="py-8 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center text-botanical">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif text-3xl text-ink">Inquiry Received</h3>
+                <div>
+                  <span className="font-mono text-xs text-gold font-medium">{savedRecord.id}</span>
+                  <h3 className="font-serif text-3xl text-ink mt-0.5">Inquiry Saved</h3>
+                </div>
                 <p className="text-sm text-muted max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-ink">{form.name}</strong>. We’ve logged your request for{' '}
+                  Thank you, <strong className="text-ink">{form.name}</strong>. Your inquiry for{' '}
                   <strong className="text-ink">{form.product}</strong> ({form.quantity}) to{' '}
-                  <strong className="text-ink">{form.destination}</strong> and will reply to{' '}
-                  <strong className="text-ink">{form.email}</strong> shortly.
+                  <strong className="text-ink">{form.destination}</strong> is logged in Saved Inquiries. You can also forward it right now:
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <a
@@ -95,12 +136,29 @@ export default function QuickInquirySection() {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cedar text-white text-sm font-medium"
                   >
                     <MessageCircle className="w-4 h-4 text-gold-light" />
-                    Also Send via WhatsApp
+                    Send via WhatsApp
                   </a>
+                  <a
+                    href={mailtoUrl}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline text-ink text-sm font-medium hover:border-botanical"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Send via Email
+                  </a>
+                </div>
+                <div className="pt-2 flex items-center justify-center gap-5 text-xs">
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="px-5 py-2.5 rounded-full border border-hairline text-sm text-ink hover:bg-sand cursor-pointer"
+                    onClick={onOpenInquiries}
+                    className="inline-flex items-center gap-1.5 text-botanical font-medium hover:underline cursor-pointer"
+                  >
+                    <Inbox className="w-3.5 h-3.5" />
+                    View Saved Inquiries
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSavedRecord(null)}
+                    className="text-muted hover:text-ink cursor-pointer"
                   >
                     Send Another
                   </button>
@@ -221,9 +279,10 @@ export default function QuickInquirySection() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-full bg-cedar hover:bg-botanical text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer shadow-md shadow-cedar/10"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-6 rounded-full bg-cedar hover:bg-botanical text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer shadow-md shadow-cedar/10 disabled:opacity-60"
                 >
-                  <span>Send Quick Inquiry</span>
+                  <span>{submitting ? 'Saving...' : 'Send Quick Inquiry'}</span>
                   <ArrowRight className="w-4 h-4 text-gold-light" />
                 </button>
               </form>
