@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 export default function BrandIntro() {
   return (
     <section
-      aria-labelledby="avni-intro-heading"
+      aria-labelledby="anvi-intro-heading"
       className="relative py-16 sm:py-22 bg-sand/75 border-b border-hairline overflow-hidden"
     >
       {/* Subtle Oversized Decorative Serif Watermark */}
@@ -11,7 +11,7 @@ export default function BrandIntro() {
         aria-hidden="true"
         className="pointer-events-none select-none font-serif italic text-[9rem] sm:text-[13rem] leading-none text-ink/[0.03] absolute -right-6 -bottom-6"
       >
-        Avni
+        Anvi
       </span>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative">
@@ -20,10 +20,10 @@ export default function BrandIntro() {
           <div className="lg:col-span-5 space-y-3">
             <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-gold font-medium">
               <span className="w-5 h-[1px] bg-gold" aria-hidden="true" />
-              <span>Avni · /ˈʌvni/ · Sanskrit for “The Earth”</span>
+              <span>Anvi · /ˈʌvni/ · Sanskrit for “The Earth”</span>
             </div>
             <h2
-              id="avni-intro-heading"
+              id="anvi-intro-heading"
               className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-ink leading-[1.12]"
             >
               Named for the earth that{' '}
@@ -34,13 +34,13 @@ export default function BrandIntro() {
           {/* Right: Calm Editorial Story */}
           <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-muted leading-relaxed">
             <p>
-              In Sanskrit, <strong className="font-semibold text-ink">Avni</strong> means{' '}
+              In Sanskrit, <strong className="font-semibold text-ink">Anvi</strong> means{' '}
               <em className="italic text-ink">the living Earth</em>—a tribute to the rich
               alluvial valleys, volcanic soils, and tropical spice hills where our partner
               farmers cultivate each harvest.
             </p>
             <p className="text-sm sm:text-base">
-              Founded to connect India’s finest growers directly with global buyers, Avni
+              Founded to connect partner growers directly with global buyers, Anvi
               Global Trades pairs generational agricultural heritage with modern cold-chain
               discipline, transparent grading, and effortless international trade.
             </p>

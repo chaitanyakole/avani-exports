@@ -70,7 +70,7 @@ export default function InquiriesDrawer({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `avni-global-trades-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `anvi-global-trades-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -146,7 +146,7 @@ export default function InquiriesDrawer({
             </div>
           ) : (
             inquiries.map((inq) => {
-              const replyText = `Hello ${inq.name}, regarding your Avni Global Trades inquiry (${inq.id}) for ${inq.product} (${inq.quantity}, ${inq.incoterm}) to ${inq.destination}.`;
+              const replyText = `Hello ${inq.name}, regarding your Anvi Global Trades inquiry (${inq.id}) for ${inq.product} (${inq.quantity}, ${inq.incoterm}) to ${inq.destination}.`;
               return (
                 <article
                   key={inq.id}
@@ -159,11 +159,10 @@ export default function InquiriesDrawer({
                           {inq.id}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${
-                            inq.status === 'replied'
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${inq.status === 'replied'
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : 'bg-sand text-ink'
-                          }`}
+                            }`}
                         >
                           {inq.status}
                         </span>
@@ -226,7 +225,7 @@ export default function InquiriesDrawer({
 
                     <div className="flex items-center gap-2">
                       <a
-                        href={buildMailtoLink(`Re: Avni Global Trades Quote (${inq.id})`, replyText)}
+                        href={buildMailtoLink(`Re: Anvi Global Trades Quote (${inq.id})`, replyText)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-hairline text-xs text-ink hover:border-botanical"
                       >
                         <Mail className="w-3 h-3" />

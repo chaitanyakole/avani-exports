@@ -157,7 +157,7 @@ export default function ProductCatalog({
                   {/* Card Body */}
                   <div className="px-1.5 pt-4 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-muted">
-                      <span>{product.category} · {product.origin.split(',')[0]}</span>
+                      <span>{product.category} · {product.badge}</span>
                       <span className="text-gold font-medium">HS {product.hsCode}</span>
                     </div>
 

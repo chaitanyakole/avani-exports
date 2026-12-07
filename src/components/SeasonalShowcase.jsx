@@ -7,19 +7,19 @@ const PILLARS = [
   {
     category: 'Fruits',
     title: 'Tropical Fruits',
-    note: 'Ratnagiri Alphonso & Kesar mangoes, Solapur Bhagwa pomegranates, Cavendish bananas, and Nashik seedless grapes.',
+    note: 'Alphonso & Kesar mangoes, ruby Bhagwa pomegranates, Cavendish bananas, and crisp seedless grapes.',
     image: '/images/cat-fruits.jpg',
   },
   {
     category: 'Vegetables',
     title: 'Field Vegetables',
-    note: 'Cured Nashik red onions, dawn-harvested tender okra, G4 green chillies, and high-dry-matter export potatoes.',
+    note: 'Cured crimson red onions, dawn-harvested tender okra, G4 green chillies, and high-dry-matter export potatoes.',
     image: '/images/cat-vegetables.jpg',
   },
   {
     category: 'Spices',
     title: 'Whole Spices',
-    note: 'High-curcumin Alleppey turmeric, 99.5% Sortex Unjha cumin, Tellicherry black pepper, and 8mm Idukki cardamom.',
+    note: 'High-curcumin golden turmeric, 99.5% Sortex cumin seeds, bold black pepper, and 8mm green cardamom.',
     image: '/images/cat-spices.jpg',
   },
 ];
@@ -64,7 +64,7 @@ export default function SeasonalShowcase({ onSelectCategory, onOpenInquiry }) {
               <span>Three Core Lines</span>
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl font-medium text-white mt-2 tracking-tight leading-[1.1]">
-              Sourced directly from India’s premier growing belts.
+              Sourced directly from premier growing belts.
             </h2>
           </Reveal>
 

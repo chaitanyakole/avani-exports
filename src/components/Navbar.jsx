@@ -47,7 +47,7 @@ export default function Navbar({ onOpenInquiry }) {
           <a href="#" className="flex items-center gap-3 group rounded-xl py-1">
             <img
               src="/images/logo.png"
-              alt="Avni Global Trades Logo"
+              alt="Anvi Global Trades Logo"
               className="h-11 sm:h-13 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>
@@ -110,7 +110,7 @@ export default function Navbar({ onOpenInquiry }) {
             <div className="h-16 px-5 flex items-center justify-between border-b border-hairline">
               <img
                 src="/images/logo.png"
-                alt="Avni Global Trades Logo"
+                alt="Anvi Global Trades Logo"
                 className="h-10 w-auto object-contain mix-blend-multiply"
               />
               <button
@@ -155,7 +155,7 @@ export default function Navbar({ onOpenInquiry }) {
             </button>
 
             <a
-              href={buildWhatsAppLink('Hello Avni Global Trades, I would like an export quote.')}
+              href={buildWhatsAppLink('Hello Anvi Global Trades, I would like an export quote.')}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}

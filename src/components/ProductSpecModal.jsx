@@ -69,7 +69,7 @@ export default function ProductSpecModal({ product, onClose, onInquire }) {
         <div className="p-6 sm:p-8 space-y-6">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-medium">
-              {product.category} · {product.origin} · HS {product.hsCode}
+              {product.category} · {product.badge} · HS {product.hsCode}
             </p>
             <h3 id="spec-modal-title" className="font-serif text-3xl text-ink mt-1">
               {product.name}

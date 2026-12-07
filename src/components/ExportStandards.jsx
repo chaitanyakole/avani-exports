@@ -20,7 +20,7 @@ const STANDARDS = [
   {
     num: '04',
     title: 'Sea Reefer & Air Cargo',
-    desc: 'Weekly 20ft/40ft reefer allocations from Nhava Sheva & Mundra plus daily wide-body air freight.',
+    desc: 'Weekly 20ft/40ft reefer container allocations plus daily wide-body air freight worldwide.',
   },
 ];
 
@@ -40,7 +40,7 @@ export default function ExportStandards() {
             <div className="relative rounded-[2rem] overflow-hidden bg-sand aspect-[4/5] group border border-hairline shadow-lg shadow-cedar/5">
               <img
                 src="/images/cold-chain.jpg"
-                alt="Avni Global Trades ISO-certified agricultural packhouse and cold-chain facility"
+                alt="Anvi Global Trades ISO-certified agricultural packhouse and cold-chain facility"
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />

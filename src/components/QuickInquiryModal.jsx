@@ -212,7 +212,7 @@ export default function QuickInquiryModal({
                   className="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink focus:border-botanical"
                 >
                   <option value="CIF">CIF (Port)</option>
-                  <option value="FOB">FOB (India)</option>
+                  <option value="FOB">FOB (Origin Port)</option>
                   <option value="CFR">CFR</option>
                   <option value="Air">Air Freight</option>
                 </select>
@@ -229,7 +229,7 @@ export default function QuickInquiryModal({
                 required
                 value={form.destination}
                 onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                placeholder="e.g., Jebel Ali, UAE / Rotterdam"
+                placeholder="e.g., Destination port or city"
                 className="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink focus:border-botanical"
               />
             </div>

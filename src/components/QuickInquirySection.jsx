@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle, Mail, MapPin, Phone, CheckCircle2, ArrowRight, Inbox } from 'lucide-react';
+import { MessageCircle, Mail, Phone, CheckCircle2, ArrowRight, Inbox } from 'lucide-react';
 import { EXPORT_PRODUCTS } from '../data/exportData';
 import { TRADE_CONFIG, buildMailtoLink, buildWhatsAppLink } from '../config/tradeConfig';
 import Reveal from './Reveal';
@@ -103,10 +103,6 @@ export default function QuickInquirySection({ onSaveInquiry, onOpenInquiries }) 
                   <a href={`mailto:${TRADE_CONFIG.email}`} className="hover:text-ink transition-colors">
                     {TRADE_CONFIG.email}
                   </a>
-                </p>
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                  <span>Nashik Packhouse &amp; Nhava Sheva (INNSA) / Mundra (INMUN), India</span>
                 </p>
               </div>
             </div>
@@ -221,7 +217,7 @@ export default function QuickInquirySection({ onSaveInquiry, onOpenInquiries }) 
                       required
                       value={form.destination}
                       onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                      placeholder="e.g., Dubai, Rotterdam, London"
+                      placeholder="e.g., Destination port or city"
                       className="w-full px-4 py-3 rounded-xl bg-paper border border-hairline text-sm text-ink focus:border-botanical"
                     />
                   </div>

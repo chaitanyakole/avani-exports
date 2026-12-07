@@ -7,11 +7,11 @@ export default function Footer({ onOpenInquiry }) {
         <div className="space-y-2.5">
           <img
             src="/images/logo.png"
-            alt="Avni Global Trades Logo"
+            alt="Anvi Global Trades Logo"
             className="h-12 sm:h-14 w-auto object-contain mix-blend-multiply"
           />
           <p className="text-xs text-muted">
-            © {CURRENT_YEAR} Avni Global Trades · Fresh Fruits, Vegetables &amp; Whole Spices
+            © {CURRENT_YEAR} Anvi Global Trades · Fresh Fruits, Vegetables &amp; Whole Spices
           </p>
         </div>
 

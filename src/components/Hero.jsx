@@ -1,16 +1,16 @@
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, Sprout } from 'lucide-react';
 import Reveal from './Reveal';
 
 const CORRIDORS = [
-  'Nhava Sheva (INNSA)',
-  'Mundra Port (INMUN)',
-  'Jebel Ali, UAE',
-  'Rotterdam, EU',
-  'London Gateway, UK',
-  'Singapore Hub',
+  'Cold-Chain Reefer FCL',
+  'Priority Air Freight',
+  'Direct Farm Sourcing',
+  'Custom Export Packing',
+  'FOB · CIF · CFR',
   'APEDA Certified',
   'GlobalG.A.P.',
   'ISO 22000:2018',
+  'Phytosanitary Cleared',
 ];
 
 export default function Hero({ onOpenInquiry, ready = true }) {
@@ -33,7 +33,7 @@ export default function Hero({ onOpenInquiry, ready = true }) {
               } inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-gold font-medium`}
             >
               <span className="w-7 h-[1px] bg-gold" aria-hidden="true" />
-              <span>Avni Global Trades · India</span>
+              <span>Anvi Global Trades · Agro Exports</span>
             </div>
 
             <h1
@@ -108,10 +108,10 @@ export default function Hero({ onOpenInquiry, ready = true }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-cedar/35 via-transparent to-transparent pointer-events-none" />
 
-              {/* Single Clean Floating Origin Pill */}
+              {/* Single Clean Floating Harvest Pill */}
               <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-full border border-white/60 shadow-sm inline-flex items-center gap-2 text-xs font-medium text-ink">
-                <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>Ratnagiri · Nashik · Unjha · Idukki</span>
+                <Sprout className="w-3.5 h-3.5 text-gold shrink-0" />
+                <span>Direct Farm Harvest · Cold-Chain Packed</span>
               </div>
             </div>
           </div>

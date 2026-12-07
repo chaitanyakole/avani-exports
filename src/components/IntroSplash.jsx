@@ -48,7 +48,7 @@ export default function IntroSplash({ onComplete }) {
 
   return (
     <div
-      aria-label="Avni Global Trades brand introduction"
+      aria-label="Anvi Global Trades brand introduction"
       className={`fixed inset-0 z-[60] bg-paper text-ink border-b border-hairline flex flex-col items-center justify-center px-6 ${
         reducedMotion
           ? `transition-opacity duration-500 ${
@@ -68,20 +68,20 @@ export default function IntroSplash({ onComplete }) {
         Skip
       </button>
 
-      {/* Center Choreographed Avni Lockup */}
+      {/* Center Choreographed Anvi Lockup */}
       <div className="text-center space-y-5 max-w-md flex flex-col items-center">
         {/* Seamless Blended Logo */}
         <div className={reducedMotion ? '' : 'animate-fade-up'}>
           <img
             src="/images/logo.png"
-            alt="Avni Global Trades"
+            alt="Anvi Global Trades"
             className="h-28 sm:h-36 w-auto object-contain mix-blend-multiply"
           />
         </div>
 
-        {/* Letter-by-Letter Animated "Avni" Name */}
+        {/* Letter-by-Letter Animated "Anvi" Name */}
         <h2
-          aria-label="Avni Global Trades"
+          aria-label="Anvi Global Trades"
           className="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-cedar flex items-baseline justify-center overflow-hidden py-1"
         >
           {BRAND_LETTERS.map((char, idx) => (
