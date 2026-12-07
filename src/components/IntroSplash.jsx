@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const BRAND_LETTERS = ['A', 'v', 'n', 'i'];
+const BRAND_LETTERS = ['A', 'n', 'v', 'i'];
 
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter');

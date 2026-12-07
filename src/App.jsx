@@ -18,7 +18,7 @@ const INQUIRIES_STORAGE_KEY = 'anvi_global_trades_inquiries_v1';
 
 function createInquiryRecord(payload) {
   return {
-    id: `AVN-${String(Date.now()).slice(-5)}`,
+    id: `ANV-${String(Date.now()).slice(-5)}`,
     createdAt: new Date().toLocaleString('en-US', {
       month: 'short',
       day: 'numeric',

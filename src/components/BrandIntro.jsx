@@ -20,7 +20,7 @@ export default function BrandIntro() {
           <div className="lg:col-span-5 space-y-3">
             <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-gold font-medium">
               <span className="w-5 h-[1px] bg-gold" aria-hidden="true" />
-              <span>Anvi · /ˈʌvni/ · Sanskrit for “The Earth”</span>
+              <span>Anvi · /ˈʌnvi/ · Sanskrit for “The Earth”</span>
             </div>
             <h2
               id="anvi-intro-heading"
